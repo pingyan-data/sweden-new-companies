@@ -44,21 +44,35 @@ def flatten(obj, prefix="", out=None, max_list=20) -> dict:
     return out
 
 
-def lookup(session: requests.Session, orgnr: str, token_box: list) -> requests.Response:
+def lookup(session: requests.Session, orgnr: str, token_box: list):
+    """Return the Response, or the last network exception if every attempt failed.
+
+    Network errors (timeouts, dropped connections) are retried with backoff
+    instead of crashing the whole run — one slow reply out of ~1500 is normal.
+    """
+    r, last_exc = None, None
     for attempt in range(4):
-        r = session.post(f"{API_BASE}/organisationer",
-                         json={"identitetsbeteckning": orgnr}, timeout=30,
-                         headers={"Authorization": f"Bearer {token_box[0]}",
-                                  "X-Request-Id": str(uuid.uuid4()),
-                                  "User-Agent": USER_AGENT})
+        try:
+            r = session.post(f"{API_BASE}/organisationer",
+                             json={"identitetsbeteckning": orgnr}, timeout=30,
+                             headers={"Authorization": f"Bearer {token_box[0]}",
+                                      "X-Request-Id": str(uuid.uuid4()),
+                                      "User-Agent": USER_AGENT})
+        except requests.exceptions.RequestException as e:  # timeout, reset, DNS…
+            last_exc = e
+            time.sleep(5 * (attempt + 1))
+            continue
         if r.status_code == 401 and attempt == 0:      # token expired → refresh once
-            token_box[0] = get_token()
+            try:
+                token_box[0] = get_token()
+            except requests.exceptions.RequestException as e:
+                last_exc = e
             continue
         if r.status_code in (429, 500, 502, 503, 504):  # back off and retry
             time.sleep(5 * (attempt + 1))
             continue
         return r
-    return r
+    return r if r is not None else last_exc
 
 
 def main() -> int:
@@ -88,13 +102,19 @@ def main() -> int:
     with requests.Session() as s:
         for orgnr in todo:
             r = lookup(s, orgnr, token_box)
+            fetched = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            if isinstance(r, Exception):          # gave up after retries — skip this one
+                errors += 1
+                print(f"skip {orgnr}: {type(r).__name__}")
+                raw_out.append({"orgnr": orgnr, "http_status": None, "fetched_at": fetched,
+                                "response": {"_error": f"{type(r).__name__}: {str(r)[:300]}"}})
+                continue
             try:
                 body = r.json()
             except ValueError:
                 body = {"_text": r.text[:2000]}
             ok = r.status_code == 200
             errors += not ok
-            fetched = datetime.now(timezone.utc).isoformat(timespec="seconds")
             raw_out.append({"orgnr": orgnr, "http_status": r.status_code,
                             "fetched_at": fetched, "response": body})
             if ok:
