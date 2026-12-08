@@ -1,10 +1,19 @@
 # Pipeline status
 
-Last run: **2026-12-05** (UTC). Updated by GitHub Actions — do not edit by hand.
+Last run: **2026-12-08** (UTC). Updated by GitHub Actions — do not edit by hand.
 
 | Step | Ran | State | Details |
 |---|---|---|---|
-| bulk | 2026-12-05 | ✅ downloaded | last_modified: Mon, 30 Nov 2026 02:58:06 GMT, content_type: application/zip, size_mb: 252.3, sha256: d1a37c6b983166f26440a2ff406dda6d23a25c6e9840caf83e78b535c6180bdb, last_downloaded: 2026-12-05 |
-| events | 2026-12-05 | ✅ ok | total_rows: 2992168, malformed_rows: 0, unique_orgnr: 2882489, latest_registration_date_in_file: 2026-11-27, window_start: 2026-10-31, new_registrations: 0, deregistrations: 0, persons_new_registrations: not collected, persons_deregistrations: not collected |
-| api | 2026-12-05 | ✅ ok | candidates: 0, looked_up: 0, ok: 0, errors: 0 |
-| processed | 2026-12-05 | ✅ ok | events: 0, enriched: 0, enriched_with_sni: 0 |
+| bulk | 2026-12-08 | ✅ downloaded | last_modified: Mon, 07 Dec 2026 02:22:27 GMT, content_type: application/zip, size_mb: 252.6, sha256: 96546f25e0158f5c2ea197c182ebcaf0580a4abcb1529bf713cda774d64664bc, last_downloaded: 2026-12-08 |
+| events | 2026-12-08 | ✅ ok | total_rows: 2994812, malformed_rows: 0, unique_orgnr: 2885101, latest_registration_date_in_file: 2026-12-05, window_start: 2026-11-03, new_registrations: 2407, deregistrations: 596, persons_new_registrations: not collected, persons_deregistrations: not collected |
+| api | 2026-12-08 | ✅ ok | candidates: 2357, looked_up: 2000, ok: 2000, errors: 0 |
+| processed | 2026-12-08 | ✅ ok | events: 3003, enriched: 2000, enriched_with_sni: 1357 |
+
+New registrations by organisation form (this run):
+
+- AB: 2357
+- HB: 27
+- EK: 8
+- KB: 7
+- BRF: 5
+- FL: 3
