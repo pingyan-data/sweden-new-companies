@@ -1,14 +1,12 @@
 {
   "bulk": {
-    "run_date": "2026-12-16",
-    "state": "downloaded",
+    "run_date": "2026-12-22",
+    "state": "failed",
+    "error": "Got HTML instead of a zip (Content-Type text/html; charset=utf-8). The URL is probably a web page or a captcha, not the file link.",
     "last_modified": "Mon, 14 Dec 2026 02:26:19 GMT",
-    "content_type": "application/zip",
-    "size_mb": 252.8,
-    "sha256": "44c8f6fc91d8a852d412f9dbfd070fec83c2e1659e054bdfbeec7888aed2ed78",
     "last_downloaded": "2026-12-16"
   },
-  "updated_at": "2026-12-16T01:58:24+00:00",
+  "updated_at": "2026-12-22T13:28:06+00:00",
   "events": {
     "run_date": "2026-12-16",
     "state": "ok",
